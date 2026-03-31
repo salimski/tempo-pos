@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temporary POS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Temporary POS Checkout</h1>
+        
+        <div class="card grid">
+            <div class="form-group">
+                <label for="employee">Employee Number</label>
+                <input type="text" id="employee" placeholder="e.g. 1042" required>
+            </div>
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod">
+                    <option value="Cash">Cash</option>
+                    <option value="Bit">Bit</option>
+                </select>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label for="phone">Customer Phone Number (Optional)</label>
+                <input type="tel" id="phone" placeholder="e.g. 050-1234567">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Add Items</h2>
+            <form id="addItemForm" class="item-inputs">
+                <div class="form-group" style="flex: 0.8; min-width: 110px;">
+                    <label for="itemType">Type</label>
+                    <select id="itemType" style="padding: 0.8rem 0.5rem; font-weight: 600;">
+                        <option value="sale">Sale (+)</option>
+                        <option value="return" style="color: red;">Return (-)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 2; min-width: 180px;">
+                    <label for="barcode">Barcode</label>
+                    <input type="text" id="barcode" placeholder="Scan or type barcode" required autocomplete="off">
+                </div>
+                <div class="form-group" style="flex: 1; min-width: 120px;">
+                    <label for="price">Price (₪)</label>
+                    <input type="number" id="price" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+                <div class="form-group" style="flex: 1.5; min-width: 150px;">
+                    <label for="discount">Discount</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="number" id="discount" placeholder="0" step="0.01" min="0" value="0" style="flex: 1; min-width: 0;">
+                        <select id="discountType" style="padding: 0.8rem 0.5rem; width: max-content;">
+                            <option value="flat">₪</option>
+                            <option value="percent">%</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-bottom: 2px;">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                    Add
+                </button>
+            </form>
+
+            <div class="items-list" id="itemsList">
+                <!-- Items will be populated here -->
+                <div class="empty-state" id="emptyState">No items added yet.</div>
+            </div>
+        </div>
+
+        <div class="checkout-section">
+            <div class="total-display">
+                Total: <span class="total-amount">₪<span id="totalAmount">0.00</span></span>
+            </div>
+            <button class="btn btn-checkout" id="checkoutBtn" disabled>
+                Complete Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification system -->
+    <div id="notification" class="notification hidden">
+        Success! Transaction saved.
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

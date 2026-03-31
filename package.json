@@ -1,0 +1,12 @@
+{
+  "name": "temporary-pos",
+  "version": "1.0.0",
+  "description": "Temporary POS system exporting to CSV",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
